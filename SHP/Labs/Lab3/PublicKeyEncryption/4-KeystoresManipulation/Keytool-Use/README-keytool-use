@@ -1,0 +1,22 @@
+// Generate a keypair for  RSA, keys with 2048 bits and store in a keystore
+keytool -genkeypair -keysize 2048 -keyalg RSA -alias hj -keystore hj.jks
+
+// How to see what is in the keystore hj.jks
+keytool -list -rfc -keystore ks.jks -alias hj 
+
+// How to export a public key from a keystore to a file, in a PEM format
+keytool -export -alias hj -keystore hj.jks -file hjpubkey.pem
+
+// How to convert a keystore in jks format to other standard frmat (PKCS12)
+keytool -importkeystore -srckeystore hj.jks -destkeystore hj.pkcs12 -deststoretype pkcs12
+
+// How to see the contents of a PKCS12 format keystore
+keytool -list -keystore ks.pkcs12 -storetype pkcs12
+
+// How to export a public key from a PKCS12 keystore to a file in PEM format
+keytool -export -alias hj -storetype pkcs12 -keystore ks.pkcs12 -file hjpubkeypkcs12.pem
+
+// Generate a keypair for EC secp256r1 (keys with 256 bits) and
+// store in a keystore hjeccks.jks
+keytool -genkeypair  -keyalg EC -alias hj -keystore hjeccks.jks
+
