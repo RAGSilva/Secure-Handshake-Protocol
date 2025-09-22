@@ -8,7 +8,7 @@ SRSC Assignment #2
 ---
 ## Security Guarantees
 
-- User Authentication?
+- User Authentication
 - Integrity 
   - Connection oriented message integrity (with no recovery, through HMACs and Digital Signatures)
   - Flow integrity (through nonces)
